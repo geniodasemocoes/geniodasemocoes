@@ -109,7 +109,7 @@ As intervenções devem ter um <b>nível de profundidade <u>compatível</u>.</b>
 </section>
 
 <!-- 06 UNIVERSO: três GIFs, substitua os arquivos na pasta assets. -->
-<section class="section dark" data-track-section="universo_acao"><div class="wrap narrow center"><h2 class="white"><span class="gold">3 passos:</span> Um universo para colocá-los em prática</h2><p class="intro light">Recursos desenhados para desenvolver uma nova lente clínica:<br/><strong>🔍 Necessidades humanas como <u>pontos de partida</u> para a investigação clínica.</strong>
+<section class="section dark" data-track-section="universo_acao"><div class="wrap narrow center"><h2 class="white"><span class="gold">3 passos:</span> um universo para colocá-los em prática</h2><p class="intro light">Recursos desenhados para desenvolver uma nova lente clínica:<br/><strong>🔍 Necessidades humanas como <u>pontos de partida</u> para a investigação clínica.</strong>
 </p></div>
 
 <div class="wrap resources">
@@ -348,7 +348,7 @@ As intervenções devem ter um <b>nível de profundidade <u>compatível</u>.</b>
 <li>Suporte ativo em caso de dúvidas</li></ul>
 <div class="guarantee-box"><b>🔄</b><p><strong>Atualizações Incluídas</strong><br>12 recursos base da primeira versão + todos os novos recursos incluídos na plataforma no período contratado, sem custo adicional.</p></div>
 <div class="guarantee-box"><b>🛡️</b><p><strong>7 dias de garantia incondicional</strong><br>Experimente o Universo. Se não fizer sentido para sua prática clínica, solicite o reembolso no prazo de garantia.</p></div>
-<a class="btn goldbtn full" href="#" data-buy>GARANTIR PREÇO DE LANÇAMENTO →</a><small class="secure">🔒 Compra segura • 👆 Acesso imediato • 💵 Desconto à vista</small></div></section>
+<a class="btn goldbtn full" href="#" onclick="goCheckOut() data-buy>GARANTIR PREÇO DE LANÇAMENTO →</a><small class="secure">🔒 Compra segura • 👆 Acesso imediato • 💵 Desconto à vista</small></div></section>
 
 <!-- 13 GARANTIA -->
 <section class="section paper" data-track-section="garantia">
@@ -608,6 +608,34 @@ Se não fizer sentido para sua prática clínica, basta solicitar o reembolso no
     observer.observe(section);
   });
 })();
+
+
+ function goCheckOut() 
+        {        
+            // 1. Pega os parâmetros da URL atual
+            localStorage.setItem('utm_params', window.location.search);
+            const searchParams = localStorage.getItem('utm_params');
+
+            // 2. Link base
+            let urlFinal = "https://pay.hotmart.com/A107861900W";
+			
+            // 3. Se existirem parâmetros
+            if (searchParams && searchParams.length > 1) {
+
+                const paramsLimpos = searchParams.substring(1);
+
+                // Se o link base NÃO tem "?"
+                if (urlFinal.includes("?")) {
+                    urlFinal = urlFinal + "&" + paramsLimpos;
+                } else {
+                    urlFinal = urlFinal + "?" + paramsLimpos;
+                }
+            }
+
+            // 4. Redireciona
+            window.location.href = urlFinal;
+
+        }
 </script>
 
 
