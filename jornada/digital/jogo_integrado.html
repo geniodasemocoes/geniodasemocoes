@@ -35,6 +35,21 @@
       font: inherit;
       cursor: pointer;
     }
+	
+	.back-button {
+            background: linear-gradient(45deg, #e17055, #d63031);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 30px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+        }
 
     button:focus-visible,
     .entrada:focus-visible,
@@ -557,12 +572,17 @@
  </head>
  <body data-template-id="__page-root" class="pagina-jogo" style="background: linear-gradient(135deg, rgb(248, 251, 247), rgb(238, 247, 240));">
   <header class="cabecalho"><img id="logo" class="logo" src="../../imagens/logomarca.png" alt="Logomarca do jogo">
+   <button class="back-button" onclick="window.location.href='index_jornada.html'">
+                ← Voltar para o menu inicial
+            </button>
    <p id="progresso" class="progresso" aria-live="polite">Pronto para jogar</p>
+   
   </header>
+ 
   <main>
    <section id="telaInicial" class="tela ativa" aria-labelledby="tituloInicial">
-    <div class="painel-inicial"><span class="selo"><img src="imagens/logo_se.png" style="height: 200px" /></span>
-     <h1 id="tituloInicial" class="titulo">Desenvolva seus Superpoderes Emocionais!</h1>
+    <div class="painel-inicial"><span class="selo"><img src="imagens/chave3.png" style="height: 200px" /></span>
+     <h1 id="tituloInicial" class="titulo">Chave da Autoconsciência</h1>
      <p class="subtitulo">Observe a cena, escolha os cartões certos e encaixe cada um na entrada da mesma cor.</p><button id="botaoComecar" class="botao-principal" type="button">Começar</button>
     </div>
    </section>
